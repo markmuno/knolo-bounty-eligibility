@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>The last blue slot · Bounty Eligibility</title>
+<style>
+:root{--ink:#162941;--muted:#4e6175;--line:#d6deda;--paper:#f5f5ee;--blue:#164baf;--teal:#136654}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:30px 35px}
+header,footer,.split{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:2px solid;padding-bottom:13px}
+.tag,legend,th{font:bold 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header span:last-child{color:var(--muted)}
+h1{font:500 clamp(37px,5.8vw,61px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:27px 0 12px}
+p{margin:0 0 14px}
+.intro{font-size:18px;max-width:810px}
+.blue,.red{font-weight:650}
+.blue{color:var(--blue)}
+.red{color:#a53d2b}
+form{margin:27px 0 16px;display:grid;gap:20px;grid-template-columns:285px 1fr}
+aside{border:1px solid var(--line);background:#fff;padding:23px;border-radius:12px}
+fieldset{border:none;margin:0 0 22px;padding:0;min-width:0}
+legend{margin:0 0 8px;padding:0}
+.choices{display:flex;gap:4px}
+label{position:relative;flex:auto}
+label span{display:block;text-align:center;white-space:nowrap;background:#f0f3f5;color:#31465e;padding:9px 6px;border-radius:6px;font-size:14px;font-weight:550}
+input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+input:checked+span{color:white;background:var(--ink)}
+input:focus-visible+span{outline:3px solid #3578da;outline-offset:2px}
+input:hover+span{box-shadow:inset 0 0 0 2px #567896}
+.hint,footer{font-size:14px;color:var(--muted)}
+button{background:none;border:0;color:var(--blue);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+article{display:none;border-radius:12px;overflow:hidden;background:white;border:1px solid var(--line)}
+.banner{color:white;background:var(--ink);padding:18px 22px}
+.fits{background:var(--teal)}
+.blocked{background:#8c3527}
+h2{font-weight:650;font-size:27px;line-height:1.2;margin:0}
+.banner p{font-size:15px;margin:9px 0 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:10px 8px 10px 20px;border-bottom:1px solid var(--line)}
+td{font-size:15px}
+th{color:var(--muted);background:#f7f9fb}
+tr[data-fit="yes"] td:last-child{color:var(--teal);font-weight:650}
+tr[data-fit="no"] td:last-child{color:#973928;font-weight:650}
+.refs{padding:15px 20px 0}
+.refs p{margin-bottom:9px}
+a{color:var(--blue);text-underline-offset:3px}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer}
+details p{font-size:15px;color:var(--muted);max-width:780px;margin-top:8px}
+details{margin-bottom:20px}
+@supports selector(form:has(:checked)){.fallback{display:none}}
+@media(max-width:845px){main{padding:20px}form{grid-template-columns:1fr}fieldset{margin-bottom:15px}aside{padding:16px}}
+@media(max-width:530px){main{padding:14px}.intro{font-size:16px}.tag,legend,th{font-size:10px}th,td{padding:10px 5px}td{font-size:13px}.banner,.refs{padding:14px}h2{font-size:22px}.split{flex-wrap:wrap}.banner p{font-size:14px}}
+/* GENERATED SELECTORS */
+form:has(#round:checked):has(#red-pending:checked):has(#blue-pending:checked) #round-pending-pending{display:block}
+form:has(#round:checked):has(#red-pending:checked):has(#blue-pass:checked) #round-pending-pass{display:block}
+form:has(#round:checked):has(#red-pending:checked):has(#blue-fail:checked) #round-pending-fail{display:block}
+form:has(#round:checked):has(#red-pass:checked):has(#blue-pending:checked) #round-pass-pending{display:block}
+form:has(#round:checked):has(#red-pass:checked):has(#blue-pass:checked) #round-pass-pass{display:block}
+form:has(#round:checked):has(#red-pass:checked):has(#blue-fail:checked) #round-pass-fail{display:block}
+form:has(#round:checked):has(#red-fail:checked):has(#blue-pending:checked) #round-fail-pending{display:block}
+form:has(#round:checked):has(#red-fail:checked):has(#blue-pass:checked) #round-fail-pass{display:block}
+form:has(#round:checked):has(#red-fail:checked):has(#blue-fail:checked) #round-fail-fail{display:block}
+form:has(#track:checked):has(#red-pending:checked):has(#blue-pending:checked) #track-pending-pending{display:block}
+form:has(#track:checked):has(#red-pending:checked):has(#blue-pass:checked) #track-pending-pass{display:block}
+form:has(#track:checked):has(#red-pending:checked):has(#blue-fail:checked) #track-pending-fail{display:block}
+form:has(#track:checked):has(#red-pass:checked):has(#blue-pending:checked) #track-pass-pending{display:block}
+form:has(#track:checked):has(#red-pass:checked):has(#blue-pass:checked) #track-pass-pass{display:block}
+form:has(#track:checked):has(#red-pass:checked):has(#blue-fail:checked) #track-pass-fail{display:block}
+form:has(#track:checked):has(#red-fail:checked):has(#blue-pending:checked) #track-fail-pending{display:block}
+form:has(#track:checked):has(#red-fail:checked):has(#blue-pass:checked) #track-fail-pass{display:block}
+form:has(#track:checked):has(#red-fail:checked):has(#blue-fail:checked) #track-fail-fail{display:block}
+</style>
+</head>
+<body>
+<main>
+<header class="tag"><span>Knolo &nbsp; / &nbsp; Bounty Eligibility</span><span>Offline example</span></header>
+<h1>Can Bo take the last blue slot?</h1>
+<p class="intro">Each track has one slot. Ari claims <span class="red">red first</span> and <span class="blue">blue second</span>. Bo is next with a valid blue claim. Change the win limit or resolve a review to see where the slots go.</p>
+<form autocomplete="off">
+<aside>
+<fieldset><legend>One win per entrant</legend><div class="choices">
+<label><input id="round" type="radio" name="cap" checked><span>Per round</span></label>
+<label><input id="track" type="radio" name="cap"><span>Per track</span></label>
+</div></fieldset>
+<fieldset><legend>01 &nbsp; Ari · <span class="red">Red review</span></legend><div class="choices">
+<label><input id="red-pending" type="radio" name="red" checked><span>Pending</span></label>
+<label><input id="red-pass" type="radio" name="red"><span>Pass</span></label>
+<label><input id="red-fail" type="radio" name="red"><span>Fail</span></label>
+</div></fieldset>
+<fieldset><legend>02 &nbsp; Ari · <span class="blue">Blue review</span></legend><div class="choices">
+<label><input id="blue-pending" type="radio" name="blue" checked><span>Pending</span></label>
+<label><input id="blue-pass" type="radio" name="blue"><span>Pass</span></label>
+<label><input id="blue-fail" type="radio" name="blue"><span>Fail</span></label>
+</div></fieldset>
+<p class="hint">Try two passes. Switch the cap and watch who gets blue.</p>
+<button type="reset">Reset example</button>
+</aside>
+<p class="fallback">Use a browser with CSS :has() support, or run the Python example.</p>
+<section aria-live="polite" aria-label="Claim outcomes">
+<!-- GENERATED RESULTS -->
+<article id="round-pending-pending">
+<div class="banner depends"><div class="split"><h2>Depends</h2>
+<span class="tag">3 of 4 fit</span></div><p>Check red first. If it passes, Bo gets blue. If it fails, check blue.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Pass</td><td>Pass</td><td>Red</td><td>Yes</td></tr><tr data-fit="yes"><td>Pass</td><td>Fail</td><td>Red</td><td>Yes</td></tr><tr data-fit="no"><td>Fail</td><td>Pass</td><td>Blue</td><td>No</td></tr><tr data-fit="yes"><td>Fail</td><td>Fail</td><td>Neither</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="round-pending-pass">
+<div class="banner depends"><div class="split"><h2>Depends</h2>
+<span class="tag">1 of 2 fit</span></div><p>Check red first. If it passes, Bo gets blue. If it fails, Ari gets blue.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Pass</td><td>Pass</td><td>Red</td><td>Yes</td></tr><tr data-fit="no"><td>Fail</td><td>Pass</td><td>Blue</td><td>No</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="round-pending-fail">
+<div class="banner fits"><div class="split"><h2>Fits</h2>
+<span class="tag">2 of 2 fit</span></div><p>Bo gets blue in every remaining case.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Pass</td><td>Fail</td><td>Red</td><td>Yes</td></tr><tr data-fit="yes"><td>Fail</td><td>Fail</td><td>Neither</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="round-pass-pending">
+<div class="banner fits"><div class="split"><h2>Fits</h2>
+<span class="tag">2 of 2 fit</span></div><p>Bo gets blue in every remaining case.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Pass</td><td>Pass</td><td>Red</td><td>Yes</td></tr><tr data-fit="yes"><td>Pass</td><td>Fail</td><td>Red</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="round-pass-pass">
+<div class="banner fits"><div class="split"><h2>Fits</h2>
+<span class="tag">1 of 1 fit</span></div><p>Bo gets blue in every remaining case.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Pass</td><td>Pass</td><td>Red</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="round-pass-fail">
+<div class="banner fits"><div class="split"><h2>Fits</h2>
+<span class="tag">1 of 1 fit</span></div><p>Bo gets blue in every remaining case.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Pass</td><td>Fail</td><td>Red</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="round-fail-pending">
+<div class="banner depends"><div class="split"><h2>Depends</h2>
+<span class="tag">1 of 2 fit</span></div><p>Check blue first. If it passes, Ari gets blue. If it fails, Bo gets blue.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="no"><td>Fail</td><td>Pass</td><td>Blue</td><td>No</td></tr><tr data-fit="yes"><td>Fail</td><td>Fail</td><td>Neither</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="round-fail-pass">
+<div class="banner blocked"><div class="split"><h2>Blocked</h2>
+<span class="tag">0 of 1 fit</span></div><p>Ari takes blue before Bo can claim it.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="no"><td>Fail</td><td>Pass</td><td>Blue</td><td>No</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="round-fail-fail">
+<div class="banner fits"><div class="split"><h2>Fits</h2>
+<span class="tag">1 of 1 fit</span></div><p>Bo gets blue in every remaining case.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Fail</td><td>Fail</td><td>Neither</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/round-cap/SKILL.md">Round rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/round-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-pending-pending">
+<div class="banner depends"><div class="split"><h2>Depends</h2>
+<span class="tag">2 of 4 fit</span></div><p>Check blue first. If it passes, Ari gets blue. If it fails, Bo gets blue.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="no"><td>Pass</td><td>Pass</td><td>Red + Blue</td><td>No</td></tr><tr data-fit="yes"><td>Pass</td><td>Fail</td><td>Red</td><td>Yes</td></tr><tr data-fit="no"><td>Fail</td><td>Pass</td><td>Blue</td><td>No</td></tr><tr data-fit="yes"><td>Fail</td><td>Fail</td><td>Neither</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-pending-pass">
+<div class="banner blocked"><div class="split"><h2>Blocked</h2>
+<span class="tag">0 of 2 fit</span></div><p>Ari takes blue before Bo can claim it.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="no"><td>Pass</td><td>Pass</td><td>Red + Blue</td><td>No</td></tr><tr data-fit="no"><td>Fail</td><td>Pass</td><td>Blue</td><td>No</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-pending-fail">
+<div class="banner fits"><div class="split"><h2>Fits</h2>
+<span class="tag">2 of 2 fit</span></div><p>Bo gets blue in every remaining case.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Pass</td><td>Fail</td><td>Red</td><td>Yes</td></tr><tr data-fit="yes"><td>Fail</td><td>Fail</td><td>Neither</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-pass-pending">
+<div class="banner depends"><div class="split"><h2>Depends</h2>
+<span class="tag">1 of 2 fit</span></div><p>Check blue first. If it passes, Ari gets blue. If it fails, Bo gets blue.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="no"><td>Pass</td><td>Pass</td><td>Red + Blue</td><td>No</td></tr><tr data-fit="yes"><td>Pass</td><td>Fail</td><td>Red</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-pass-pass">
+<div class="banner blocked"><div class="split"><h2>Blocked</h2>
+<span class="tag">0 of 1 fit</span></div><p>Ari takes blue before Bo can claim it.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="no"><td>Pass</td><td>Pass</td><td>Red + Blue</td><td>No</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-pass-fail">
+<div class="banner fits"><div class="split"><h2>Fits</h2>
+<span class="tag">1 of 1 fit</span></div><p>Bo gets blue in every remaining case.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Pass</td><td>Fail</td><td>Red</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-fail-pending">
+<div class="banner depends"><div class="split"><h2>Depends</h2>
+<span class="tag">1 of 2 fit</span></div><p>Check blue first. If it passes, Ari gets blue. If it fails, Bo gets blue.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="no"><td>Fail</td><td>Pass</td><td>Blue</td><td>No</td></tr><tr data-fit="yes"><td>Fail</td><td>Fail</td><td>Neither</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-fail-pass">
+<div class="banner blocked"><div class="split"><h2>Blocked</h2>
+<span class="tag">0 of 1 fit</span></div><p>Ari takes blue before Bo can claim it.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="no"><td>Fail</td><td>Pass</td><td>Blue</td><td>No</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+<article id="track-fail-fail">
+<div class="banner fits"><div class="split"><h2>Fits</h2>
+<span class="tag">1 of 1 fit</span></div><p>Bo gets blue in every remaining case.</p></div>
+<table><thead><tr><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Ari wins</th>
+<th scope="col">Bo fits?</th></tr></thead><tbody><tr data-fit="yes"><td>Fail</td><td>Fail</td><td>Neither</td><td>Yes</td></tr></tbody></table>
+<div class="refs hint"><p><a href="skills/track-cap/SKILL.md">Track rule</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.bundle.json">Search receipt</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.verify.json">Verify</a>
+ &nbsp;·&nbsp; <a href="evidence/receipts/track-cap.cite.json">Cite</a></p></div>
+</article>
+</section>
+</form>
+<details open><summary><strong>Why do the extremes miss a blocked claim?</strong></summary>
+<p>Under the round cap, two passes give Ari red. Two failures leave both slots empty. Either way, Bo gets blue. But if the first review fails and the second passes, Ari takes blue. Each row is one possible outcome. The counts say nothing about the odds.</p></details>
+<footer><span>Fictional queue · Fixed positions · No account or network needed</span>
+<span><a href="cases/both-extremes-lie.json">Input</a> &nbsp; <a href="evidence/index.json">Receipt index</a> &nbsp; <a href="README.md">Guide</a></span></footer>
+</main>
+</body>
+</html>
