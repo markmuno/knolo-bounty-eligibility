@@ -1,0 +1,43 @@
+{
+  "revision": "v7",
+  "as_of": "2030-06-02T09:00:00Z",
+  "captured": "2030-06-02T08:55:00Z",
+  "expires": "2030-06-02T09:05:00Z",
+  "opens": "2030-06-01T00:00:00Z",
+  "closes": "2030-06-03T00:00:00Z",
+  "intake": "open",
+  "rights": {
+    "entrant": "yes",
+    "method": "yes",
+    "terms": "yes"
+  },
+  "profile": "ranked",
+  "slots": {
+    "red": 1,
+    "blue": 1
+  },
+  "ahead": 2,
+  "complete": true,
+  "queue": [
+    {
+      "position": 1,
+      "id": "q1",
+      "revision": "v7",
+      "entrant": "ari",
+      "track": "red",
+      "review": "pass"
+    },
+    {
+      "position": 2,
+      "id": "q2",
+      "revision": "v7",
+      "entrant": "ari",
+      "track": "blue",
+      "review": "pass"
+    }
+  ],
+  "target": {
+    "entrant": "bo",
+    "track": "blue"
+  }
+}
