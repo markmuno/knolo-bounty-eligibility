@@ -1,0 +1,74 @@
+{
+  "clock-check": {
+    "query": "entry window",
+    "receipt_id": "qr_99f48df8c0664fc99b173eed",
+    "bundle_sha256": "e4cc5d0deaf7593c7d3373c43f5e1f93ca9cbe43928d3b4391bbcf753f09dafb",
+    "object_id": "sha256-2d49007d3417027cc4b7cc8a6d41ac1c8ea97e0b64dd3f67592bba793150ab7f",
+    "chunk_sha256": "ea9576fd8dcc4a957f5e15660fe4cf71c4a36dfe93f7554f8bdc512d5a156060",
+    "bytes": 870
+  },
+  "entry-rights": {
+    "query": "entrant disclosure",
+    "receipt_id": "qr_8a99e7bac5e547079e4f45d5",
+    "bundle_sha256": "3e1c246da8ae2a25deb3e8bd6d2bfa78227fd616972353104e6b529703c6dbbb",
+    "object_id": "sha256-246bb2c28720c1f9b3b6505a5fcefcb689b5ac9e85b26582b7e4718ab6257639",
+    "chunk_sha256": "b5d7c2b930cb5a1c532d55e79282a9c367316df619eae481e196359a82f86a28",
+    "bytes": 976
+  },
+  "snapshot": {
+    "query": "sealed prefix",
+    "receipt_id": "qr_2fc0a6e52fcf41958cea399f",
+    "bundle_sha256": "ee16498e51034b533ceb8047815d13875fa221410a6845bd33fdd071e894d809",
+    "object_id": "sha256-0da4914d916b743ea0babe071bdc46f40decb5b1f8cd5fd0586d243a45286a69",
+    "chunk_sha256": "d5ca54c50c84a52f32ff0d9fc41e670f7298fc139febb8f51917a92557d7e47b",
+    "bytes": 1068
+  },
+  "round-cap": {
+    "query": "round exclusivity",
+    "receipt_id": "qr_375ee25ac38c49968cdf3a21",
+    "bundle_sha256": "68183f22c04dbc574ea160c7eb2f94619f8e486af2f0ef1d5df17b9293eac3e5",
+    "object_id": "sha256-29278289e8f2d8a49f7b4713ac66b89a1670d0bab0ebd702d1421e423130c317",
+    "chunk_sha256": "ae117c0cbc474a621a500c0cddd35bf5e8dcc1fa00386ffb8fbdb6cca9087f85",
+    "bytes": 967
+  },
+  "track-cap": {
+    "query": "track independence",
+    "receipt_id": "qr_659ffba3c1154d77bc24f237",
+    "bundle_sha256": "d2e01ada907702ccfddafd9f6d099063c3a269ae98a44465b49b2b4339396d88",
+    "object_id": "sha256-479b43937f8c20cd4d118d05f3b73cc528754ee4acb2054a129411e3509b31fe",
+    "chunk_sha256": "94ea777fc02dbd9a8e817d26567ef5141e5230f7574c9d7c6283bb46a27d15d5",
+    "bytes": 910
+  },
+  "work-left": {
+    "query": "pending reviews",
+    "receipt_id": "qr_6280f05f514c4ea4a9cdde4a",
+    "bundle_sha256": "f5dd7e7ba9ce1e062773ea79a729abf7161526afd40200a945a07966842bb6d1",
+    "object_id": "sha256-e757abf965fb4bbdb7889cc56691d3392f2d5c804dc70d697aaf22d47c80e5e4",
+    "chunk_sha256": "4e99f3095fd024a641ddb6df7c1c8a6069d874a811375fd543be0d85148283f3",
+    "bytes": 1000
+  },
+  "ask-next": {
+    "query": "decisive question",
+    "receipt_id": "qr_e7d560c2f0fe448d8e1c0150",
+    "bundle_sha256": "6f459ea0cf8e05c557fcffac1125f0948afec4dcaf15df0e27b35b93b70f0ecc",
+    "object_id": "sha256-dbfe7dcac7bec465cdeaea86bde04af033041268b7c31e91cbfa68d4204477e7",
+    "chunk_sha256": "f2ec01f4b5c9b22eb577a3f32d77cda7542a5d76132a0d9f5aaeca9ec5b5d134",
+    "bytes": 1049
+  },
+  "receipt-check": {
+    "query": "receipt substitution",
+    "receipt_id": "qr_1dea39c0584b4fd2aedf5d67",
+    "bundle_sha256": "45cfe06720219e15e699889a6948511e6cd4d392ed370d41aa464c7d97cd64e4",
+    "object_id": "sha256-8f7f636931fb6287fc167152adddc7ac17bb2dccf75c70e3c0ccd5549bf607e0",
+    "chunk_sha256": "3760f25369ffd1b3b1727a7a602460708374d0733c220b764e283d8ade4b61c7",
+    "bytes": 1011
+  },
+  "no-match": {
+    "query": "lunar cartography",
+    "receipt_id": "qr_e5cc67e63dd64823b42f97df",
+    "bundle_sha256": "2d6cc2b6ef947cf9880ec0706aa18c63cceee37cded29a4f6179ee470957f967",
+    "object_id": null,
+    "chunk_sha256": null,
+    "bytes": 0
+  }
+}
