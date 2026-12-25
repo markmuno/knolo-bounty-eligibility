@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Four of eight · The last blue slot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142843;background:#f6f5ee;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100% - 36px,980px);margin:auto;padding:30px 0 54px}
+header,footer,.costs,.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:14px}
+small,header b,.kicker{font:bold 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+a{color:#154faf;text-underline-offset:3px}
+header b:before{content:"";display:inline-block;background:#2458bd;width:11px;height:11px;border-radius:50%;margin-right:9px}
+h1{font:normal clamp(42px,6.2vw,72px)/1.03 Georgia,serif;letter-spacing:-.043em;margin:30px 0 14px}
+h1 em{color:#1b50ac}h2{font-size:22px;line-height:1.2;margin:6px 0}p{margin:8px 0 16px}
+.lead{max-width:780px;font-size:18px}.split{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;margin-top:28px}
+.split>div{min-width:0}.kicker{color:#495970}summary{font-weight:650;cursor:pointer;padding:10px 0;color:#103d87}
+summary:hover,a:hover{text-decoration:underline}details{border-top:1px solid #b8c2cb}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-variant-numeric:tabular-nums}
+td,th{text-align:center;padding:8px 2px;border-bottom:1px solid #cdd1d6}
+th{font-size:14px;font-weight:650;vertical-align:bottom}th span{display:block;color:#536079;font-weight:400;font-size:12px}
+.flip{background:#ffe6a9;color:#302813}.flip td:first-child{box-shadow:inset 3px 0 #ba5303}
+.fits{color:#064c36;font-weight:750}.full{color:#8b3019;font-weight:750}
+section{padding:16px 20px;background:#fff;border-radius:12px;border:1px solid #d7dce0;margin-top:12px}
+section+section{background:#163e81;color:white;border:1px solid #163e81}
+.costs span{flex:1;text-align:center;background:#eff1f6;color:#1c3554;border-radius:6px;padding:6px 0;font-size:14px}
+.costs .best{background:#b5efcd;color:#153e30;border-bottom:3px solid #217555;padding-bottom:3px}
+label{cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:5px;font-size:14px}
+input{width:18px;height:18px;accent-color:#164894}
+#outcomes:has(input:checked) tr.same{display:none}
+.note{font-size:14px;color:#415571}footer{margin-top:34px;border-top:1px solid #93a3b7;padding-top:16px}
+@media(max-width:760px){.split{grid-template-columns:1fr;gap:16px}main{max-width:540px;padding-top:18px}td{font-size:14px}th{font-size:13px}.lead{font-size:16px}.switch{gap:2px}h1{margin-top:24px}}
+@media print{tr.same{display:table-row!important}label,footer{display:none}body{background:white}section+section{background:white;color:inherit}.split{grid-template-columns:1fr 1fr}main{width:100%;padding:0}h1{font-size:40px}}
+</style>
+<main>
+<header><b>The last blue slot</b><a href="demo.html">Try the two-claim demo ↗</a></header>
+<h1>Four of eight, <em>twice.</em></h1>
+<p class="lead">Bo wants blue. In both queues Bo gets it in four of eight cases. Correct one row and two answers flip. Even the first question changes.</p>
+<p>Each color has one slot. Each person can win once. Read from the top, skipping failed reviews, full colors and repeat winners. A skipped claim uses no allowance. Bo’s own review passes.</p>
+<details><summary>See the queue and the one correction</summary>
+<ol>
+<li><b>q1</b> · Ari wants red. Review pending.</li>
+<li><b>q2</b> · Dev wants green. Review pending.</li>
+<li>Dev passes yellow.</li>
+<li>Ari passes yellow.</li>
+<li><mark>Cy passes green in the original. The corrected color is red.</mark></li>
+<li>Ari passes blue.</li>
+<li><b>q3</b> · Cy wants blue. Review pending.</li>
+</ol>
+<p>Bo is next. The example deliberately reuses the queue label v7. The two input digests differ.</p></details>
+<div class="split">
+<div id="outcomes">
+<div class="switch"><b class="kicker">Does Bo get blue?</b><label><input type="checkbox">Only changes</label></div>
+<table aria-label="Bo’s eligibility across the same eight assignments">
+<thead><tr><th>q1<span>Ari</span></th><th>q2<span>Dev</span></th><th>q3<span>Cy</span></th><th>Original</th><th>Corrected</th></tr></thead>
+<tbody>
+@WORLDS@
+</tbody></table>
+<p class="note">Gold rows change. Each row is a possible assignment. No probabilities are assumed.</p>
+<details open><summary>Fail, pass, pass · Why Bo gains blue</summary>
+<p>Dev takes green and Ari takes yellow. Cy originally misses green, so Cy takes blue. With the correction, Cy takes red and cannot take blue. Bo gets it.</p></details>
+<details><summary>Pass, fail, pass · Why Bo loses blue</summary>
+<p>Ari takes red and Dev takes yellow. Cy originally takes green, leaving blue for Bo. After the correction red is full, so Cy takes blue first.</p></details>
+</div>
+<div>
+<b class="kicker">Worst case by first question</b>
+@PLANS@
+<p class="note">Each number counts lookups, including the first one. The highlighted choice needs two at most. Each other start can take three.</p>
+<details><summary>Why the old plan now costs three</summary>
+<p>On the corrected queue, ask q2 first and suppose Dev passes. A failed q1 gives Bo blue. A passed q1 makes q3 decisive. No single remaining question covers both possibilities.</p></details>
+</div></div>
+<footer><a href="cases/second-first.json">Original queue</a><a href="examples/corrected.json">Corrected queue</a><a href="evidence/receipts/round-cap.verify.json">Rule receipt check</a><a href="docs/handoff.md">Check a handoff</a></footer>
+<p class="note">Synthetic worksheet generated from the local examples. This page does no live verification. Run <code>python3 -B audit.py --demo</code> after installation to replay the evidence.</p>
+</main></html>

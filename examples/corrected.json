@@ -1,0 +1,85 @@
+{
+  "revision": "v7",
+  "as_of": "2030-06-02T09:00:00Z",
+  "captured": "2030-06-02T08:55:00Z",
+  "expires": "2030-06-02T09:05:00Z",
+  "opens": "2030-06-01T00:00:00Z",
+  "closes": "2030-06-03T00:00:00Z",
+  "intake": "open",
+  "rights": {
+    "entrant": "yes",
+    "method": "yes",
+    "terms": "yes"
+  },
+  "profile": "round",
+  "slots": {
+    "red": 1,
+    "green": 1,
+    "yellow": 1,
+    "blue": 1
+  },
+  "ahead": 7,
+  "complete": true,
+  "queue": [
+    {
+      "position": 1,
+      "revision": "v7",
+      "id": "q1",
+      "entrant": "ari",
+      "track": "red",
+      "review": "pending"
+    },
+    {
+      "position": 2,
+      "revision": "v7",
+      "id": "q2",
+      "entrant": "dev",
+      "track": "green",
+      "review": "pending"
+    },
+    {
+      "position": 3,
+      "revision": "v7",
+      "id": "c3",
+      "entrant": "dev",
+      "track": "yellow",
+      "review": "pass"
+    },
+    {
+      "position": 4,
+      "revision": "v7",
+      "id": "c4",
+      "entrant": "ari",
+      "track": "yellow",
+      "review": "pass"
+    },
+    {
+      "position": 5,
+      "revision": "v7",
+      "id": "c5",
+      "entrant": "cy",
+      "track": "red",
+      "review": "pass"
+    },
+    {
+      "position": 6,
+      "revision": "v7",
+      "id": "c6",
+      "entrant": "ari",
+      "track": "blue",
+      "review": "pass"
+    },
+    {
+      "position": 7,
+      "revision": "v7",
+      "id": "q3",
+      "entrant": "cy",
+      "track": "blue",
+      "review": "pending"
+    }
+  ],
+  "target": {
+    "entrant": "bo",
+    "track": "blue"
+  }
+}

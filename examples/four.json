@@ -1,0 +1,58 @@
+{
+  "revision": "v7",
+  "as_of": "2030-06-02T09:00:00Z",
+  "captured": "2030-06-02T08:55:00Z",
+  "expires": "2030-06-02T09:05:00Z",
+  "opens": "2030-06-01T00:00:00Z",
+  "closes": "2030-06-03T00:00:00Z",
+  "intake": "open",
+  "rights": {
+    "entrant": "yes",
+    "method": "yes",
+    "terms": "yes"
+  },
+  "profile": "round",
+  "slots": {
+    "blue": 1
+  },
+  "ahead": 4,
+  "complete": true,
+  "queue": [
+    {
+      "id": "q1",
+      "position": 1,
+      "revision": "v7",
+      "entrant": "ari",
+      "track": "blue",
+      "review": "pending"
+    },
+    {
+      "id": "q2",
+      "position": 2,
+      "revision": "v7",
+      "entrant": "dev",
+      "track": "blue",
+      "review": "pending"
+    },
+    {
+      "id": "q3",
+      "position": 3,
+      "revision": "v7",
+      "entrant": "cy",
+      "track": "blue",
+      "review": "pending"
+    },
+    {
+      "id": "q4",
+      "position": 4,
+      "revision": "v7",
+      "entrant": "eli",
+      "track": "blue",
+      "review": "pending"
+    }
+  ],
+  "target": {
+    "entrant": "bo",
+    "track": "blue"
+  }
+}
