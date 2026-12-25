@@ -38,7 +38,7 @@ def bind(name, bundle, run, pin):
             "different object or excerpt")
 
 
-def replay(home, directory, pack, name, run, pin, *, fresh):
+def replay(home, directory, pack, name, run, pin, *, fresh, check_saved=True):
     prefix = directory / name
     path = prefix.with_suffix(".bundle.json")
     bundle = read(path)
@@ -60,7 +60,7 @@ def replay(home, directory, pack, name, run, pin, *, fresh):
         output = prefix.with_suffix("." + verb + ".json")
         if fresh:
             output.write_bytes(raw)
-        else:
+        elif check_saved:
             require(output.read_bytes() == raw, "CLI output drift: " + name)
     bind(name, bundle, run, pin)
     obj = run[1]
@@ -124,13 +124,13 @@ def session(home, fresh, pin):
     return runs, index
 
 
-def from_pack(data, runs, index):
+def from_pack(data, runs, index, *, tree=False):
     def checked(name):
         text = runs[name][1]["content"]
         require(index[name]["chunk_sha256"] == sha(text.encode()), "wrong retrieved bytes")
         return text
 
-    return decide(data, checked)
+    return decide(data, checked, expand="tree" if tree else False)
 
 
 def attach(answer, pin, index):

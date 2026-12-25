@@ -49,12 +49,20 @@ def check_card(name, text):
             "invalid card locator")
 
 
+def unique(pairs):
+    obj = {}
+    for key, value in pairs:
+        require(key not in obj, "duplicate JSON field")
+        obj[key] = value
+    return obj
+
+
 def allocation_key(profile, text):
     """Refuse a valid but unrelated card or a rule outside the two supported keys."""
     require(profile in KEYS, "unknown profile")
     check_card(profile + "-cap", text)
     record = re.findall(r"^`(\{.*\})`$", text, re.MULTILINE)
     require(len(record) == 1, "need exactly one rule")
-    rule = json.loads(record[0])
+    rule = json.loads(record[0], object_pairs_hook=unique)
     require(rule == {"profile": profile, "key": KEYS[profile]}, "unsupported rule")
     return tuple(rule["key"])

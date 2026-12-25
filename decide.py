@@ -8,18 +8,10 @@ from pathlib import Path
 import re
 import sys
 
-from cards import QUESTIONS, allocation_key, card_text, check_card, require, sha
+from cards import QUESTIONS, allocation_key, card_text, check_card, require, sha, unique
 
 MAX_PENDING = 10
 MAX_ROWS = 256
-
-
-def unique(pairs):
-    obj = {}
-    for key, value in pairs:
-        require(key not in obj, "duplicate JSON field")
-        obj[key] = value
-    return obj
 
 
 def load(path):
@@ -152,7 +144,7 @@ def replay(s, rows, key, reviews, trace=False):
             "prior_win": previous, "outcome": reason}
 
 
-def strategy(truth, pending):
+def strategy(truth, pending, *, expand=False):
     """Exact minimum worst-case number of lookups on the binary decision table."""
     size = len(truth)
     worlds = (1 << size) - 1
@@ -171,19 +163,37 @@ def strategy(truth, pending):
                 choices.append((1 + max(plan(no)[0], plan(yes)[0]), j))
         return min(choices)
 
+    def branches(active, j, more):
+        result = {}
+        for verdict, subset in (("fail", active & ~passing[j]), ("pass", active & passing[j])):
+            rest, next_j = plan(subset)
+            if not rest:
+                result[verdict] = {"decision": "FITS" if subset & fits else "BLOCKED"}
+                continue
+            step = {"check": pending[next_j], "remaining": rest}
+            if more:
+                step.update(branches(subset, next_j, False))
+            result[verdict] = step
+        return result
+
+    def complete(active):
+        cost, index = plan(active)
+        if not cost:
+            return "FITS" if active & fits else "BLOCKED"
+        return [pending[index], complete(active & ~passing[index]), complete(active & passing[index])]
+
     depth, j = plan(worlds)
     result = {"worst_case_lookups": depth}
     if depth:
         result["check"] = pending[j]
-        for review, subset in (("fail", worlds & ~passing[j]), ("pass", worlds & passing[j])):
-            rest, next_j = plan(subset)
-            result[review] = ({"check": pending[next_j], "remaining": rest} if rest else
-                              {"decision": "FITS" if subset & fits else "BLOCKED"})
+        result.update(branches(worlds, j, expand is True))
+    if expand == "tree":
+        result["tree"] = complete(worlds)
     plan.cache_clear()
     return result, j
 
 
-def solve(s, rows, key):
+def solve(s, rows, key, *, expand=False):
     pending = [r["id"] for r in rows if r["review"] == "pending"]
 
     def assignment(i):
@@ -192,7 +202,7 @@ def solve(s, rows, key):
     outcomes = [replay(s, rows, key, assignment(i)) for i in range(1 << len(pending))]
     truth = [x == "fits" for x in outcomes]
     decision = "FITS" if all(truth) else "BLOCKED" if not any(truth) else "DEPENDS"
-    plan, j = strategy(truth, pending)
+    plan, j = strategy(truth, pending, expand=expand)
     if j >= 0:
         # A minimal first question must change the answer for at least one pair.
         flip = 1 << j
@@ -204,7 +214,7 @@ def solve(s, rows, key):
             "plan": plan, "witnesses": [replay(s, rows, key, assignment(i), True) for i in examples]}
 
 
-def decide(snapshot, read=card_text):
+def decide(snapshot, read=card_text, *, expand=False):
     """Use local sources by default. Custom readers must authenticate the complete chunks."""
     times = validate(snapshot)
     s = dict(snapshot, queue=sorted(snapshot["queue"], key=lambda r: r["position"]))
@@ -231,10 +241,10 @@ def decide(snapshot, read=card_text):
     key = allocation_key(profile, consult(profile + "-cap"))
     consult("work-left")
     consult("ask-next")
-    return dict(common, profile=profile, **solve(s, s["queue"], key))
+    return dict(common, profile=profile, **solve(s, s["queue"], key, expand=expand))
 
 
-def what_if(snapshot, assumptions):
+def what_if(snapshot, assumptions, *, expand=False):
     """Apply explicit hypothetical outcomes to pending claims without editing the input."""
     require(bool(assumptions), "supply at least one assumption")
     base = decide(snapshot)
@@ -247,11 +257,11 @@ def what_if(snapshot, assumptions):
                 "name each pending claim once with pass or fail")
         changed[q] = review
     rows = [dict(r, review=changed.get(r["id"], r["review"])) for r in snapshot["queue"]]
-    return dict(decide(dict(snapshot, queue=rows)), hypothetical=changed,
+    return dict(decide(dict(snapshot, queue=rows), expand=expand), hypothetical=changed,
                 original_input_sha256=base["input_sha256"])
 
 
-def summary(result):
+def summary(result, snapshot=None):
     if "reason" in result:
         return result["decision"] + "  " + result["reason"]
     lines = [f"{result['decision']}  {result['profile']} cap | "
@@ -260,10 +270,26 @@ def summary(result):
         lines.insert(0, "Assuming " + ", ".join(f"{k}={v}" for k, v in result["hypothetical"].items()))
     q = result["plan"]
     if "check" in q:
-        lines.append(f"Check {q['check']} first. At most {q['worst_case_lookups']} review lookups.")
-        for outcome in ("fail", "pass"):
-            branch = q[outcome]
-            lines.append(f"  {outcome} -> " + (branch.get("decision") or "check " + branch["check"]))
+        labels = {r["id"]: r["entrant"] + ", " + r["track"] for r in snapshot["queue"]} if snapshot else {}
+
+        def name(claim):
+            return f"{claim} ({labels[claim]})" if claim in labels else claim
+
+        def show(node, indent):
+            for value in ("fail", "pass"):
+                step = node[value]
+                action = step.get("decision") or "check " + name(step["check"])
+                lines.append(f"{indent}{node['check']}={value} -> {action}")
+                if "fail" in step:
+                    show(step, indent + "  ")
+
+        depth = q["worst_case_lookups"]
+        unit = "lookup" if depth == 1 else "lookups"
+        lines.append(f"Check {name(q['check'])} first. At most {depth} review {unit}.")
+        show(q, "  ")
+        if snapshot and depth > 2:
+            lines.append("To continue, rerun with --assume ID=pass or --assume ID=fail for each known review.")
+        lines.append("Example allocations")
     for witness in result["witnesses"]:
         chain = ", ".join(f"{r['id']} {r['result']}" for r in witness["steps"])
         lines.append(f"  {chain or 'empty queue'} -> target {witness['outcome']}")
@@ -279,8 +305,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         snapshot = load(args.snapshot)
-        answer = what_if(snapshot, args.assume) if args.assume else decide(snapshot)
-        print(json.dumps(answer, indent=2, sort_keys=True) if args.json else summary(answer))
+        answer = (what_if(snapshot, args.assume, expand=not args.json) if args.assume
+                  else decide(snapshot, expand=not args.json))
+        print(json.dumps(answer, indent=2, sort_keys=True) if args.json else summary(answer, snapshot))
     except (ValueError, OSError, RecursionError) as exc:
         print("Invalid input:", exc, file=sys.stderr)
         sys.exit(2)
